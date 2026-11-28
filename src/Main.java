@@ -8,7 +8,7 @@ public class Main{
     public static void main(String[] args) {
 
         // --------- Student ---------
-        String[] students = new String[1];
+        String[] students = new String[5];
         System.out.println("Enter students names");
         for(int i=0; i<students.length; i++){
             System.out.print("Student("+ (i+1) +"): ");
@@ -53,9 +53,9 @@ public class Main{
                 case 1 -> showAllStudents(students);
                 case 2 -> showAllStudentsGrades(grades);
                 case 3 -> searchStudent(students, grades);
-//                case 4 -> countPassed();
-//                case 5 -> displaySubjectsAverage();
-//                case 6 -> displaySubjectsHighestGrade();
+                case 4 -> countPassed(grades);
+                case 5 -> displaySubjectsAverage(students, grades);
+                case 6 -> displaySubjectsHighestGrade(students, grades);
                 case 0 -> {
                     exit();
                     break menu;
@@ -73,30 +73,24 @@ public class Main{
 
     public static void showAllStudentsGrades(float[][] grades){
         char gradeLetter = 'O';
-        //for(int i=0; i<students.length; i++){
-            for(int j=0; j<grades.length; j++){
-                System.out.println("Student("+(j+1)+"): ");
-                for(int k=0; k<grades[j].length; k++){
-                    if(grades[j][k]>=85){
-                        gradeLetter = 'A';
-                    }
-                    else if(grades[j][k]>=75){
-                        gradeLetter = 'B';
-                    }
-                    else if(grades[j][k]>=65){
-                        gradeLetter = 'C';
-                    }
-                    else if(grades[j][k]>=50){
-                        gradeLetter = 'D';
-                    }
-                    else{
-                        gradeLetter = 'F';
-                    }
-                    System.out.print("Subject("+(k+1)+"):"+ grades[j][k] + "("+ gradeLetter +")   ");
+        for(int j=0; j<grades.length; j++) {
+            System.out.println("Student(" + (j + 1) + "): ");
+            for (int k = 0; k < grades[j].length; k++) {
+                if (grades[j][k] >= 85) {
+                    gradeLetter = 'A';
+                } else if (grades[j][k] >= 75) {
+                    gradeLetter = 'B';
+                } else if (grades[j][k] >= 65) {
+                    gradeLetter = 'C';
+                } else if (grades[j][k] >= 50) {
+                    gradeLetter = 'D';
+                } else {
+                    gradeLetter = 'F';
                 }
-                System.out.println();
+                System.out.print("Subject(" + (k + 1) + "):" + grades[j][k] + "(" + gradeLetter + ")   ");
             }
-        //}
+            System.out.println();
+        }
     }
 
     public static void searchStudent(String[] students, float[][] grades){
@@ -115,43 +109,43 @@ public class Main{
         if(notFounded) System.out.println("Not founded.");
     }
 
-    public static void countPassed(String[] students, float[][] grades){
-//        int passedStudents = 0;
-//            for(int j=0; j<grades.length; j++){
-//                for(int k=0; k<grades[j].length; k++){
-//
-//                }
-//            }
-//        }
+    public static void countPassed(float[][] grades){
+        int passedStudents = 0;
+        boolean passed = true;
+        for(int j=0; j<grades.length; j++){
+            passed = true;
+            for(int k=0; k<grades[j].length; k++){
+                if(grades[j][k]<=50){
+                    passed = false;
+                }
+            }
+            if(passed==true) passedStudents++;
+        }
+        System.out.println("Passed Students: "+passedStudents);
     }
 
     public static void displaySubjectsAverage(String[] students, float[][] grades){
-//        for(int i=0; i<students.length; i++){
-//            for(int j=0; j<grades.length; j++){
-//                for(int k=0; k<grades[j].length; k++){
-//                   if(grades[j][k]>=highestGrade){
-//                       highestGrade = grades[j][k];
-//                    }
-//                }
-//            }
+        float sum=0;
+        for(int j=0; j<grades[0].length; j++) {
+            sum=0;
+            for (int k = 0; k <grades.length; k++) {
+               sum+= grades[k][j];
+            }
+            System.out.println("Average of Subject("+ (j+1) +"): "+sum/grades.length);
         }
+    }
 
     public static void displaySubjectsHighestGrade(String[] students, float[][] grades) {
-//        float highestGrade1 = 0;
-//        float highestGrade2 = 0;
-//        float highestGrade3 = 0;
-//        for (int i = 0; i < students.length; i++) {
-//            for (int j = 0; j < grades.length; j++) {
-//                for (int l = 1; l < j) {
-//
-//                    for (int k = 0; k < grades[j].length; k++) {
-//                        if (grades[j][k] >= highestGrade1) {
-//                            highestGrade1 = grades[j][k];
-//                        }
-//                    }
-//                }
-//            }
-//        }
+        float highestGrade = 0;
+        for (int j = 0; j<grades[0].length; j++) {
+            highestGrade = 0;
+            for (int k = 0; k<grades.length; k++) {
+                if (grades[k][j]>=highestGrade) {
+                    highestGrade = grades[k][j];
+                }
+            }
+            System.out.println("Highest grade for Subject("+ (j+1) +"): "+ highestGrade);
+        }
     }
 
     public static void exit(){
