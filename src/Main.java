@@ -51,7 +51,7 @@ public class Main{
             int choice = Integer.parseInt(in.nextLine());
             switch (choice) {
                 case 1 -> showAllStudents(students);
-                case 2 -> showAllStudentsGrades(students, grades);
+                case 2 -> showAllStudentsGrades(grades);
                 case 3 -> searchStudent(students, grades);
 //                case 4 -> countPassed();
 //                case 5 -> displaySubjectsAverage();
@@ -71,11 +71,11 @@ public class Main{
         }
     }
 
-    public static void showAllStudentsGrades(String[] students, float[][] grades){
+    public static void showAllStudentsGrades(float[][] grades){
         char gradeLetter = 'O';
-        for(int i=0; i<students.length; i++){
-            System.out.println("Student("+(i+1)+"): ");
+        //for(int i=0; i<students.length; i++){
             for(int j=0; j<grades.length; j++){
+                System.out.println("Student("+(j+1)+"): ");
                 for(int k=0; k<grades[j].length; k++){
                     if(grades[j][k]>=85){
                         gradeLetter = 'A';
@@ -96,7 +96,7 @@ public class Main{
                 }
                 System.out.println();
             }
-        }
+        //}
     }
 
     public static void searchStudent(String[] students, float[][] grades){
@@ -115,16 +115,43 @@ public class Main{
         if(notFounded) System.out.println("Not founded.");
     }
 
-    public static void countPassed(){
-
+    public static void countPassed(String[] students, float[][] grades){
+//        int passedStudents = 0;
+//            for(int j=0; j<grades.length; j++){
+//                for(int k=0; k<grades[j].length; k++){
+//
+//                }
+//            }
+//        }
     }
 
-    public static void displaySubjectsAverage(){
+    public static void displaySubjectsAverage(String[] students, float[][] grades){
+//        for(int i=0; i<students.length; i++){
+//            for(int j=0; j<grades.length; j++){
+//                for(int k=0; k<grades[j].length; k++){
+//                   if(grades[j][k]>=highestGrade){
+//                       highestGrade = grades[j][k];
+//                    }
+//                }
+//            }
+        }
 
-    }
-
-    public static void displaySubjectsHighestGrade(){
-
+    public static void displaySubjectsHighestGrade(String[] students, float[][] grades) {
+//        float highestGrade1 = 0;
+//        float highestGrade2 = 0;
+//        float highestGrade3 = 0;
+//        for (int i = 0; i < students.length; i++) {
+//            for (int j = 0; j < grades.length; j++) {
+//                for (int l = 1; l < j) {
+//
+//                    for (int k = 0; k < grades[j].length; k++) {
+//                        if (grades[j][k] >= highestGrade1) {
+//                            highestGrade1 = grades[j][k];
+//                        }
+//                    }
+//                }
+//            }
+//        }
     }
 
     public static void exit(){
