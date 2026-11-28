@@ -54,8 +54,8 @@ public class Main{
                 case 2 -> showAllStudentsGrades(grades);
                 case 3 -> searchStudent(students, grades);
                 case 4 -> countPassed(grades);
-                case 5 -> displaySubjectsAverage(students, grades);
-                case 6 -> displaySubjectsHighestGrade(students, grades);
+                case 5 -> displaySubjectsAverage(grades);
+                case 6 -> displaySubjectsHighestGrade(grades);
                 case 0 -> {
                     exit();
                     break menu;
@@ -95,18 +95,19 @@ public class Main{
 
     public static void searchStudent(String[] students, float[][] grades){
         boolean notFounded = true;
+        // validate found first doesn't need loop actually :)
         System.out.print("Student name: ");
         String search = in.nextLine();
         for(int i=0; i< students.length; i++){
             if(search.equalsIgnoreCase(students[i])) {
-                System.out.println("Founded, student number: " + (i + 1) + "\nGrades: ");
+                System.out.println("Found, student number: " + (i + 1) + "\nGrades: ");
                 for(int j=0; j<grades[i].length; j++){
                     System.out.println("Subject("+(j+1)+"): "+grades[i][j]);
                     notFounded = false;
                 }
             }
         }
-        if(notFounded) System.out.println("Not founded.");
+        if(notFounded) System.out.println("Not found.");
     }
 
     public static void countPassed(float[][] grades){
@@ -115,7 +116,7 @@ public class Main{
         for(int j=0; j<grades.length; j++){
             passed = true;
             for(int k=0; k<grades[j].length; k++){
-                if(grades[j][k]<=50){
+                if(grades[j][k]<50){
                     passed = false;
                 }
             }
@@ -124,7 +125,7 @@ public class Main{
         System.out.println("Passed Students: "+passedStudents);
     }
 
-    public static void displaySubjectsAverage(String[] students, float[][] grades){
+    public static void displaySubjectsAverage(float[][] grades){
         float sum=0;
         for(int j=0; j<grades[0].length; j++) {
             sum=0;
@@ -135,7 +136,7 @@ public class Main{
         }
     }
 
-    public static void displaySubjectsHighestGrade(String[] students, float[][] grades) {
+    public static void displaySubjectsHighestGrade(float[][] grades) {
         float highestGrade = 0;
         for (int j = 0; j<grades[0].length; j++) {
             highestGrade = 0;
